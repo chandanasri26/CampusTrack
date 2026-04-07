@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register - CampusTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <h2>Register</h2>
+        <p>Create Campus Account</p>
+
+        <form id="registerForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            
+            <input type="email" id="regEmail" placeholder="Email" required>
+            
+            <input type="password" id="regPassword" placeholder="Password" required>
+            
+            <select id="role" required>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+        
+            <button type="submit">Register</button>
+        </form>
+
+        <p><a href="index.html">Back to Login</a></p>
+        <footer class="footer">
+            © 2026 CampusTrack | Campus Lost & Found System
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

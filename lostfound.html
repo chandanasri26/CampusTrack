@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lost & Found Submission</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h2>CampusTrack Lost & Found Portal</h2>
+    </header>
+
+    <div class="dashboard">
+
+        <h2>Lost / Found Submission Form</h2>
+
+        <form id="itemForm">
+
+            <input type="text" id="title" placeholder="Item Name" required>
+
+            <textarea id="description" placeholder="Description" required></textarea>
+
+            <input type="date" id="date" required>
+
+            <input type="text" id="location" placeholder="Location" required>
+            <input type="hidden" id="status">
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents</option>
+                <option value="clothing">Clothing</option>
+                <option value="accessories">Accessories</option>
+                <option value="others">Others</option>
+            </select>
+
+            <input type="text" id="tags" placeholder="Tags (example: wallet, black)">
+
+            <label>Upload Image</label>
+            <input type="file" id="image">
+
+            <button type="submit">Submit</button>
+
+        </form>
+        <h3>Search Items</h3>
+        
+        <input type="text" id="searchInput" placeholder="Search items...">
+        
+        <label>Filter by Category</label>
+        
+        <select id="filterCategory">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="documents">Documents</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+            <option value="others">Others</option>
+        </select>
+
+        <h3>Reported Items</h3>
+
+        <div id="itemsList"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById("status").value = "Lost";
+    </script>
+    <script>
+        const type = localStorage.getItem("reportType");
+
+        if (type) {
+            document.getElementById("status").value = type;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CampusTrack Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+    <header class="topbar">
+        <h2>CampusTrack Lost & Found Portal</h2>
+    </header>
+
+    <div class="dashboard">
+        <h1>Student Dashboard</h1>
+        <p>Welcome to Intelligent Lost & Found System</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Report Lost Item</h3>
+                <p>Submit details of lost belongings</p>
+                <button onclick="window.location.href='lostfound.html'">Open</button>
+            </div>
+
+            <div class="card">
+                <h3>Report Found Item</h3>
+                <p>Submit details of found items</p>
+                <button onclick="goFound()">Open</button>
+            </div>
+
+            <div class="card">
+                <h3>Search Items</h3>
+                <p>Search lost & found listings</p>
+                <button onclick="goSearch()">Open</button>
+            </div>
+
+            <div class="card">
+                <h3>Logout</h3>
+                <p>Exit system</p>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goLost() {
+            localStorage.setItem("reportType", "Lost");
+            window.location.href = "report.html";   // your form page name
+        }
+
+        function goFound() {
+            localStorage.setItem("reportType", "Found");
+            window.location.href = "report.html";   // same page
+        }
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

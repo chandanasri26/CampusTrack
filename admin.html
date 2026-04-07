@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h2>CampusTrack Lost & Found Portal</h2>
+    </header>
+
+    <div class="dashboard">
+
+        <h1>Admin Dashboard</h1>
+        <h3 id="roleDisplay"></h3>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="lostItems">0</h3>
+                <p>Total Reported Items</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="foundItems">0</h3>
+                <p>Items in System</p>
+            </div>
+
+        </div>
+
+        <p>CampusTrack Administration</p>
+
+        <!-- Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>📦 Manage Items</h3>
+                <p>View lost and found items</p>
+            </div>
+
+            <div class="card">
+                <h3>👥 Users</h3>
+                <p>View registered users</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Reports</h3>
+                <p>System analytics</p>
+            </div>
+
+            <div class="card">
+                <h3>🚪 Logout</h3>
+                <button onclick="logout()">Logout</button>
+            </div>
+
+        </div>
+
+        <h2>Reported Items</h2>
+
+        <div id="itemsList"></div>
+
+    </div>
+
+
+    <script>
+
+        function logout() {
+            localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            window.location.href = "index.html";
+        }
+
+
+        // LOAD DATA
+        function loadAdminData() {
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let items = JSON.parse(localStorage.getItem("items")) || [];
+
+            document.getElementById("totalUsers").innerText = users.length;
+            document.getElementById("lostItems").innerText = items.length;
+            document.getElementById("foundItems").innerText = items.length;
+
+            displayItems();
+        }
+
+
+        // DISPLAY ITEMS
+        function displayItems() {
+
+            const itemsList = document.getElementById("itemsList");
+
+            if (!itemsList) return;
+
+            itemsList.innerHTML = "";
+
+            let items = JSON.parse(localStorage.getItem("items")) || [];
+
+            items.forEach((item, index) => {
+
+                const div = document.createElement("div");
+
+                div.className = "card";
+
+                div.innerHTML = `
+<h3>${item.title}</h3>
+<p>${item.description}</p>
+<p><b>Date:</b> ${item.date}</p>
+<p><b>Location:</b> ${item.location}</p>
+<p><b>Category:</b> ${item.category}</p>
+<p><b>Status:</b> ${item.status}</p>
+<p><b>Approved:</b> ${item.approved ? "Yes" : "Pending"}</p>
+
+<button onclick="approveItem(${index})">Approve</button>
+<button onclick="deleteItem(${index})">Delete</button>
+`;
+
+                itemsList.appendChild(div);
+
+            });
+
+        }
+
+
+        // APPROVE ITEM
+        function approveItem(index) {
+
+            let items = JSON.parse(localStorage.getItem("items")) || [];
+
+            items[index].approved = true;
+
+            localStorage.setItem("items", JSON.stringify(items));
+
+            alert("Item Approved Successfully");
+
+            loadAdminData();
+
+        }
+
+
+        // DELETE ITEM
+        function deleteItem(index) {
+
+            let items = JSON.parse(localStorage.getItem("items")) || [];
+
+            items.splice(index, 1);
+
+            localStorage.setItem("items", JSON.stringify(items));
+
+            loadAdminData();
+
+        }
+
+
+        // RUN ON PAGE LOAD
+        loadAdminData();
+
+    </script>
+
+
+    <footer class="footer">
+        © 2026 CampusTrack | Campus Lost & Found System
+    </footer>
+
+</body>
+
+</html>

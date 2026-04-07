@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #e3f2fd;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 340px;
+    text-align: center;
+}
+
+.title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border-radius: 25px;
+    border: none;
+    background: #eaf3fb;
+    font-size: 14px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #6b8fb8;
+}
+
+.forgot {
+    display: block;
+    margin: 10px 0 20px;
+    color: #8e5ea2;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #0b3d91;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #072c6b;
+}
+
+.signup-text {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #8e5ea2;
+}
+
+.signup-text a {
+    color: #8e5ea2;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.msg {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 8px;
+}
+.topbar {
+    width: 100%;
+    background: #0b3d91;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-weight: 600;
+}
+
+.dashboard {
+    margin-top: 140px;
+    text-align: center;
+}
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 14px;
+    color: #666;
+    font-size: 14px;
+}
+.login-page {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #dbeafe;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: #ffffff;
+    padding: 20px;
+    width: 150px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.stat-box h3 {
+    margin: 0;
+    color: #0b3d91;
+    font-size: 24px;
+}
+
+.stat-box p {
+    margin-top: 5px;
+    color: #555;
+    font-size: 14px;
+}
+.card h3 {
+    font-size: 18px;
+    color: #0b3d91;
+}
+input:hover {
+    background: #dceeff;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    background: #eaf3fb;
+}
+
+#itemsList {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+#itemsList img {
+    margin-top: 10px;
+    border-radius: 8px;
+}
